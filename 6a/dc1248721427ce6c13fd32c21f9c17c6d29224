@@ -1,0 +1,45 @@
+DESIGN.md
+  s_e626e8a4f2cebb::t_3ea21f60681adc 5-8,10-19,24-31,33-35,37-42,44-54,64-73,76-77,79,81,83-86,88-94,96,98,101-102,104,106-107,109,111,114,116-119,121-124,126,131,136,161-163,170,174,178,182,196-197,210-211,213,218-223,226,230,233,236,240-241,244-245,256,260,268,274,280
+package.json
+  s_e626e8a4f2cebb::t_3a88592fcf24a0 41
+pnpm-lock.yaml
+  s_e626e8a4f2cebb::t_5ac76589a23244 14-16,607-608,3406
+src/components/ui/badge.tsx
+  s_e626e8a4f2cebb::t_6e1087ca4ac4e9 7,28-32,34,44,47
+src/components/ui/button.tsx
+  s_e626e8a4f2cebb::t_8f266bbd9866e7 8,12,23-27
+src/components/ui/card.tsx
+  s_e626e8a4f2cebb::t_9c1765bb91e598 11,13,15,17,19-20
+src/features/metrics/MetricCard.tsx
+  s_e626e8a4f2cebb::t_74efeb854a893e 28
+src/features/metrics/MetricsCharts.tsx
+  s_e626e8a4f2cebb::t_6371206a285a1a 181
+src/features/pr/ChangedFilesPanel.tsx
+  s_e626e8a4f2cebb::t_8468a0942b86a3 344
+src/features/pr/PendingReviewBar.tsx
+  s_e626e8a4f2cebb::t_22f37df95450b2 42
+src/features/repos/RepoOpenBranchesPanel.tsx
+  s_e626e8a4f2cebb::t_3aa98ac88c6dc1 96
+src/routes/ai-review.tsx
+  s_e626e8a4f2cebb::t_1762d4219acae1 778
+src/routes/settings.tsx
+  s_e626e8a4f2cebb::t_62a9e8f256f53e 186,720
+src/styles/globals.css
+  s_e626e8a4f2cebb::t_f9752858ed5ac5 2,15-18,20-30,37-44,46,48-50,52-53,55-57,59,61-72,82-84,92-95,117-132,139-154,157-159,168-170,172-174,193-196,202,204-206,237,286-292,300-302,305-307,309-311,313-315,319,321-322,324-325,328,330-332,334-336,421,427,505-506
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "6adc1248721427ce6c13fd32c21f9c17c6d29224",
+  "prompts": {},
+  "sessions": {
+    "s_e626e8a4f2cebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59a679d4-39d3-45f4-ae11-5239e683b0bb",
+        "model": "unknown"
+      },
+      "human_author": "ggican <ikhsan.mahendri@gmail.com>"
+    }
+  }
+}
