@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap",
+  "inline-flex w-fit items-center gap-1 rounded-full font-semibold whitespace-nowrap",
   {
     variants: {
       variant: {
