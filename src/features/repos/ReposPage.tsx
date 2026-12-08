@@ -16,7 +16,8 @@ import { Input } from "@/components/ui/input";
 import { TabsList, TabsPanel, TabsTrigger } from "@/components/ui/tabs";
 import { cn } from "@/lib/cn";
 import { favoriteStarClass } from "@/lib/favorite-styles";
-import { useFavorites } from "@/lib/use-settings";
+import { repoTagsOf } from "@/lib/settings";
+import { useFavorites, useRepoTagOverrides } from "@/lib/use-settings";
 
 import { useRepos } from "./hooks";
 import { RepoOpenBranchesPanel } from "./RepoOpenBranchesPanel";
@@ -49,6 +50,8 @@ export function ReposPage() {
     useRepos(true);
   const [tab, setTab] = useState<ReposTab>("favorites");
   const [selected, setSelected] = useState<Repo | null>(null);
+  const tagOverrides = useRepoTagOverrides();
+  const [tagFilter, setTagFilter] = useState<string | null>(null);
 
   const favoriteRows = useMemo(() => {
     const byName = new Map(repos.map((r) => [r.fullName, r]));
@@ -65,9 +68,17 @@ export function ReposPage() {
   });
 
   const q = query.trim().toLowerCase();
-  const visibleFavorites = q
-    ? favoriteRows.filter((r) => r.fullName.toLowerCase().includes(q))
-    : favoriteRows;
+  const tagCounts = new Map<string, number>();
+  for (const r of favoriteRows) {
+    for (const t of repoTagsOf(r.fullName, tagOverrides)) {
+      tagCounts.set(t, (tagCounts.get(t) ?? 0) + 1);
+    }
+  }
+  const visibleFavorites = favoriteRows.filter(
+    (r) =>
+      (!q || r.fullName.toLowerCase().includes(q)) &&
+      (!tagFilter || repoTagsOf(r.fullName, tagOverrides).includes(tagFilter)),
+  );
 
   const tabs: Array<{ id: ReposTab; label: string }> = [
     {
@@ -159,6 +170,26 @@ export function ReposPage() {
               </TabsTrigger>
             ))}
           </TabsList>
+          {tab === "favorites" && tagCounts.size > 0 ? (
+            <div
+              role="group"
+              aria-label="Filter by tag"
+              className="flex flex-wrap gap-1.5"
+            >
+              {[null, ...[...tagCounts.keys()].sort()].map((t) => (
+                <Button
+                  key={t ?? "all"}
+                  type="button"
+                  size="sm"
+                  variant={tagFilter === t ? "accent" : "outline"}
+                  aria-pressed={tagFilter === t}
+                  onClick={() => setTagFilter(t)}
+                >
+                  {t ? `${t} (${tagCounts.get(t)})` : "All"}
+                </Button>
+              ))}
+            </div>
+          ) : null}
         </CardContent>
       </Card>
 
@@ -176,8 +207,8 @@ export function ReposPage() {
             <div className="max-h-[min(36rem,65vh)] overflow-y-auto">
               {visibleFavorites.length === 0 ? (
                 <div className="text-body-md text-on-surface-variant px-4 py-8 text-center">
-                  {query.trim()
-                    ? "No favorite repos match your search."
+                  {query.trim() || tagFilter
+                    ? "No favorite repos match your filter."
                     : "No favorite repos. Restore defaults in Settings."}
                 </div>
               ) : (

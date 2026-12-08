@@ -17,6 +17,7 @@ import {
   getJiraPublic,
   getJiraSavedFilters,
   getJiraStatusTabOrder,
+  getRepoTagOverrides,
   getSavedReviews,
   getSettings,
   getTemplates,
@@ -33,6 +34,14 @@ export function useTemplates(): CommentTemplate[] {
 
 export function useFavorites(): string[] {
   return useSyncExternalStore(subscribeSettings, getFavorites, getFavorites);
+}
+
+export function useRepoTagOverrides(): Record<string, string[]> {
+  return useSyncExternalStore(
+    subscribeSettings,
+    getRepoTagOverrides,
+    getRepoTagOverrides,
+  );
 }
 
 export function useFavoriteBranches(): FavoriteBranch[] {

@@ -402,7 +402,14 @@ export function PrDetailTab({
             <Button
               type="button"
               size="sm"
-              disabled={approving || posting || !detail || !pr || draft}
+              disabled={
+                approving ||
+                posting ||
+                !detail ||
+                !pr ||
+                draft ||
+                yourReviewEvent === "APPROVE"
+              }
               onClick={onQuickApprove}
             >
               {approving ? (

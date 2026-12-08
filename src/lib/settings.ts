@@ -43,7 +43,9 @@ const TEMPLATES_KEY = "im-review:templates";
 const FAVORITES_KEY = "im-review:favorites";
 const FAVORITES_SEED_KEY = "im-review:favorites-seed-version";
 /** Bump to re-merge DEFAULT_FAVORITES into existing installs. */
-const FAVORITES_SEED_VERSION = "2";
+const FAVORITES_SEED_VERSION = "4";
+const REPO_TAGS_KEY = "im-review:repo-tags";
+const SLACK_CHANNELS_KEY = "im-review:slack-channels";
 const FAVORITE_BRANCHES_KEY = "im-review:favorite-branches";
 const SAVED_REVIEWS_KEY = "im-review:saved-reviews";
 const FAVORITE_USERS_KEY = "im-review:favorite-users";
@@ -98,7 +100,53 @@ export const DEFAULT_FAVORITES: string[] = [
   "tiket/TIX-CHAT-PLATFORM-LIB-FE",
   "tiket/TIX-TTD-INTERNAL-FE",
   "tiket/TIX-HOTEL-NEXT-FE",
+  // Main
+  "tiket/TIX-TRANSPORTATION-NEXT-FE",
+  "tiket/TIX-NFT-ADMIN-NEXT-FE",
+  "tiket/TIX-NFT-VENDOR-NEXT-FE",
+  // Old dashboards
+  "tiket/TIX-AIRPORT-TRANSFER-ADMIN-WEB",
+  "tiket/TIX-AIRPORT-TRANSFER-VENDOR-WEB",
+  "tiket/TIX-BUS-SHUTTLE-ADMIN-NEXT-FE",
+  "tiket/TIX-CAR-ADMIN-VENDOR-WEB-FE",
+  "tiket/TIX-CAR-ADMIN-WEB-FE",
+  "tiket/TIX-CAR-DASHBOARD-FE",
+  "tiket/TIX-CAR-VENDOR-FE",
+  "tiket/TIX-TRAIN-DASHBOARD-FE",
+  // Flight and shared
+  "tiket/TIX-FLIGHT-NEXT-FE",
+  "tiket/TIX-FLIGHT-DASHBOARD-FE",
+  "tiket/TIX-PANEL-NEXT-FE",
+  "tiket/TIX-REACT-COMMON",
 ];
+
+/** Starting groups; edits are stored separately and win over these. */
+export const DEFAULT_REPO_TAGS: Record<string, string[]> = {
+  "tiket/TIX-TTD-B2C-WEB": ["ttd"],
+  "tiket/TIX-TTD-INTERNAL-FE": ["ttd"],
+  "tiket/TIX-HOTEL-MM-DASH-NEXT-FE": ["hotel"],
+  "tiket/TIX-HOTEL-SUPPLIER-DASHBOARD-NEXT-FE": ["hotel"],
+  "tiket/TIX-HOTEL-ADMIN-CARE-NEXT-FE": ["hotel"],
+  "tiket/TIX-HOTEL-NEXT-FE": ["hotel"],
+  "tiket/TIX-MM-DASHBOARD-FE": ["mm"],
+  "tiket/TIX-EVENTS-V2-ADMIN": ["events"],
+  "tiket/TIX-CHAT-PLATFORM-LIB-FE": ["chat"],
+  "tiket/TIX-TRANSPORTATION-NEXT-FE": ["transportation", "main"],
+  "tiket/TIX-NFT-ADMIN-NEXT-FE": ["nft", "main"],
+  "tiket/TIX-NFT-VENDOR-NEXT-FE": ["nft", "main"],
+  "tiket/TIX-AIRPORT-TRANSFER-ADMIN-WEB": ["airport-transfer", "old"],
+  "tiket/TIX-AIRPORT-TRANSFER-VENDOR-WEB": ["airport-transfer", "old"],
+  "tiket/TIX-BUS-SHUTTLE-ADMIN-NEXT-FE": ["bus", "old"],
+  "tiket/TIX-CAR-ADMIN-VENDOR-WEB-FE": ["car", "old"],
+  "tiket/TIX-CAR-ADMIN-WEB-FE": ["car", "old"],
+  "tiket/TIX-CAR-DASHBOARD-FE": ["car", "old"],
+  "tiket/TIX-CAR-VENDOR-FE": ["car", "old"],
+  "tiket/TIX-TRAIN-DASHBOARD-FE": ["train", "old"],
+  "tiket/TIX-FLIGHT-NEXT-FE": ["flight"],
+  "tiket/TIX-FLIGHT-DASHBOARD-FE": ["flight"],
+  "tiket/TIX-PANEL-NEXT-FE": ["panel"],
+  "tiket/TIX-REACT-COMMON": ["common"],
+};
 
 const DEFAULT_TEMPLATES: CommentTemplate[] = [
   {
@@ -346,6 +394,60 @@ export function deleteTemplate(id: string): CommentTemplate[] {
   const next = getTemplates().filter((t) => t.id !== id);
   saveTemplates(next);
   return next;
+}
+
+function loadRepoTagOverrides(): Record<string, string[]> {
+  const raw = readJson<unknown>(REPO_TAGS_KEY, {});
+  return raw && typeof raw === "object" && !Array.isArray(raw)
+    ? (raw as Record<string, string[]>)
+    : {};
+}
+
+let repoTagOverrides = loadRepoTagOverrides();
+
+/** Edited tags only; combine with repoTagsOf(). Stable reference for hooks. */
+export function getRepoTagOverrides(): Record<string, string[]> {
+  return repoTagOverrides;
+}
+
+export function repoTagsOf(
+  repo: string,
+  overrides: Record<string, string[]> = repoTagOverrides,
+): string[] {
+  return overrides[repo] ?? DEFAULT_REPO_TAGS[repo] ?? [];
+}
+
+export function setRepoTags(repo: string, tags: string[]): void {
+  const clean = [
+    ...new Set(tags.map((t) => t.trim().toLowerCase()).filter(Boolean)),
+  ];
+  repoTagOverrides = { ...repoTagOverrides, [repo]: clean };
+  localStorage.setItem(REPO_TAGS_KEY, JSON.stringify(repoTagOverrides));
+  emit();
+}
+
+/** Used for every repo without its own channel. */
+export const DEFAULT_SLACK_CHANNEL =
+  "https://tiket.slack.com/archives/C06QE1Q22K1";
+
+export function isSlackUrl(url: string): boolean {
+  return /^https:\/\/[a-z0-9-]+\.slack\.com\/\S+$/i.test(url);
+}
+
+let slackOverrides = readJson<Record<string, string>>(SLACK_CHANNELS_KEY, {});
+
+export function slackChannelOf(repo: string): string {
+  return slackOverrides[repo] ?? DEFAULT_SLACK_CHANNEL;
+}
+
+/** Empty or default url clears the override. */
+export function setSlackChannel(repo: string, url: string): void {
+  const next = { ...slackOverrides };
+  const clean = url.trim();
+  if (!clean || clean === DEFAULT_SLACK_CHANNEL) delete next[repo];
+  else next[repo] = clean;
+  slackOverrides = next;
+  localStorage.setItem(SLACK_CHANNELS_KEY, JSON.stringify(next));
 }
 
 export function getFavorites(): string[] {

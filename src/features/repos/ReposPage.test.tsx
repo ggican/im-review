@@ -14,6 +14,7 @@ vi.mock("./hooks", () => ({
 
 vi.mock("@/lib/use-settings", () => ({
   useFavorites: () => mockUseFavorites(),
+  useRepoTagOverrides: () => ({}),
 }));
 
 vi.mock("@tauri-apps/plugin-opener", () => ({

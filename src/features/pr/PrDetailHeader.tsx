@@ -4,12 +4,14 @@ import {
   CheckCircle2,
   ExternalLink,
   Loader2,
+  MessageSquare,
   Star,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { Badge } from "@/components/ui/badge";
 import { Button, IconButton } from "@/components/ui/button";
+import { openSlack } from "@/features/pr/open-slack";
 import { githubReviewStateLabel } from "@/features/pr/review-status";
 import { ReviewStatusBadge } from "@/features/pr/ReviewStatusBadge";
 import type {
@@ -189,10 +191,29 @@ export function PrDetailHeader({
             <Button
               type="button"
               size="sm"
+              variant="outline"
+              onClick={() => void openSlack(`${owner}/${repo}`)}
+            >
+              <MessageSquare className="h-3.5 w-3.5" />
+              Slack
+            </Button>
+            <Button
+              type="button"
+              size="sm"
               variant="accent"
-              disabled={approving || posting || !detail || draft}
+              disabled={
+                approving ||
+                posting ||
+                !detail ||
+                draft ||
+                yourReviewEvent === "APPROVE"
+              }
               onClick={onQuickApprove}
-              title="Submit APPROVE review to GitHub"
+              title={
+                yourReviewEvent === "APPROVE"
+                  ? "You already approved this PR"
+                  : "Submit APPROVE review to GitHub"
+              }
             >
               {approving ? (
                 <Loader2 className="h-3.5 w-3.5 animate-spin" />

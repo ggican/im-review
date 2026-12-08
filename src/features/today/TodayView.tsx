@@ -3,6 +3,7 @@ import {
   GitPullRequest,
   Loader2,
   Mail,
+  MessageSquare,
   RefreshCw,
   SquareKanban,
 } from "lucide-react";
@@ -25,6 +26,7 @@ import type { CalendarEvent } from "@/features/calendar/types";
 import type { GmailMessageSummary } from "@/features/gmail/types";
 import type { JiraIssue } from "@/features/jira/types";
 import type { CiWatchHit } from "@/features/pr/ci-watch";
+import { openSlack } from "@/features/pr/open-slack";
 import { ReviewStatusBadge } from "@/features/pr/ReviewStatusBadge";
 import type { PullRequest } from "@/features/pr/types";
 import { cn } from "@/lib/cn";
@@ -307,7 +309,16 @@ export function NeedsMeSection({
                             {relativeTime(pr.updatedAt)}
                           </p>
                         </div>
-                        <div className="flex shrink-0 gap-1.5">
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <IconButton
+                            type="button"
+                            variant="outline"
+                            size="icon-sm"
+                            aria-label="Open Slack channel"
+                            onClick={() => void openSlack(pr.repo)}
+                          >
+                            <MessageSquare className="h-4 w-4" />
+                          </IconButton>
                           <Button
                             type="button"
                             size="sm"
@@ -435,12 +446,25 @@ export function NeedsMeSection({
             </div>
             <ul className="flex flex-col gap-2 opacity-90">
               {reviewedPrs.slice(0, 8).map((pr) => (
-                <li key={`reviewed-${pr.repo}-${pr.number}`}>
+                <li
+                  key={`reviewed-${pr.repo}-${pr.number}`}
+                  className="relative"
+                >
+                  <IconButton
+                    type="button"
+                    variant="ghost"
+                    size="icon-sm"
+                    aria-label="Open Slack channel"
+                    className="absolute top-2 right-2"
+                    onClick={() => void openSlack(pr.repo)}
+                  >
+                    <MessageSquare className="h-4 w-4" />
+                  </IconButton>
                   <button
                     type="button"
                     onClick={() => onSelectPr(pr)}
                     className={cn(
-                      "border-stream-ai-border bg-stream-ai/60 w-full rounded-xl border px-3 py-2.5 text-left transition-colors",
+                      "border-stream-ai-border bg-stream-ai/60 w-full rounded-[10px] border py-2.5 pr-12 pl-3 text-left transition-colors",
                       "hover:bg-stream-ai focus-visible:ring-primary-container focus-visible:ring-2 focus-visible:outline-none",
                     )}
                   >

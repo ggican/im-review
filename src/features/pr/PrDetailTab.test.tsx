@@ -134,10 +134,13 @@ describe("PrDetailTab", () => {
     await user.click(screen.getByRole("button", { name: "Ship" }));
     expect(setApproveBody).toHaveBeenCalledWith("Ship it");
 
-    await user.click(
-      screen.getByRole("button", { name: /Approve & submit to GitHub/ }),
-    );
-    expect(onQuickApprove).toHaveBeenCalled();
+    // Already approved (yourReviewEvent=APPROVE): quick approve is disabled.
+    const approve = screen.getByRole("button", {
+      name: /Approve & submit to GitHub/,
+    });
+    expect(approve).toBeDisabled();
+    await user.click(approve);
+    expect(onQuickApprove).not.toHaveBeenCalled();
 
     await user.click(screen.getByRole("button", { name: /success/i }));
     expect(onOpenCiTab).toHaveBeenCalled();

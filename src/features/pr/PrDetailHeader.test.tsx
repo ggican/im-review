@@ -74,4 +74,49 @@ describe("PrDetailHeader", () => {
     await user.click(screen.getByRole("button", { name: /Approve LGTM/ }));
     expect(onQuickApprove).toHaveBeenCalled();
   });
+
+  it("disables Approve LGTM once you already approved", () => {
+    render(
+      <MemoryRouter>
+        <PrDetailHeader
+          owner="acme"
+          repo="app"
+          prNumber={7}
+          detail={{
+            id: 7,
+            number: 7,
+            repo: "acme/app",
+            title: "Header PR",
+            url: "https://github.com/acme/app/pull/7",
+            state: "open",
+            isDraft: false,
+            body: "",
+            author: { login: "alice", avatarUrl: "" },
+            createdAt: "2026-09-01T10:00:00.000Z",
+            updatedAt: "2026-09-01T12:00:00.000Z",
+            headBranch: "feat/h",
+            baseBranch: "main",
+            headSha: "sha",
+            nodeId: "PR_7",
+            mergedAt: null,
+            additions: 1,
+            deletions: 0,
+            changedFiles: 1,
+            reviewers: [],
+            ciStatus: "none",
+            ciDescription: "",
+          }}
+          pr={makePr({ number: 7, repo: "acme/app", title: "Header PR" })}
+          yourReviewEvent="APPROVE"
+          githubMyReview={{ user: "me", state: "APPROVED" }}
+          branchStarred={false}
+          approving={false}
+          posting={false}
+          onQuickApprove={vi.fn()}
+          onToggleBranchFavorite={vi.fn()}
+        />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("button", { name: /Approve LGTM/ })).toBeDisabled();
+  });
 });

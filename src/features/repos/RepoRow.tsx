@@ -9,6 +9,7 @@ import { favoriteStarClass } from "@/lib/favorite-styles";
 import { toggleFavorite } from "@/lib/settings";
 import { relativeTime } from "@/lib/time";
 
+import { EditTagsButton, RepoTagBadges } from "./RepoTags";
 import type { Repo } from "./types";
 
 type Props = {
@@ -53,6 +54,7 @@ export function RepoRow({ repo, favorited, onOpenDetail }: Props) {
               {owner}
             </span>
           ) : null}
+          <RepoTagBadges repo={repo.fullName} />
           {repo.private ? (
             <Badge variant="outline" className="gap-0.5 uppercase">
               <Lock className="h-3 w-3" aria-hidden />
@@ -70,13 +72,14 @@ export function RepoRow({ repo, favorited, onOpenDetail }: Props) {
           {repo.language ? <span aria-hidden>·</span> : null}
           <span className="font-keycap">{relativeTime(repo.updatedAt)}</span>
           {onOpenDetail ? (
-            <span className="text-primary inline-flex items-center gap-0.5">
+            <span className="text-link inline-flex items-center gap-0.5">
               Open PRs
               <ChevronRight className="h-3 w-3" />
             </span>
           ) : null}
         </div>
       </button>
+      <EditTagsButton repo={repo.fullName} />
       <Button
         type="button"
         variant="ghost"
