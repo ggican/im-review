@@ -1,0 +1,41 @@
+src-tauri/src/commands.rs
+  s_e626e8a4f2cebb::t_e836a7c435b05b 142-143,374-379,391
+src/components/layout/AuthenticatedLayout.tsx
+  s_e626e8a4f2cebb::t_3b34aae7c77e65 4-5,12-13
+src/components/layout/GoogleGuard.test.tsx
+  s_e626e8a4f2cebb::t_2ffb2384895bde 1-52
+src/components/layout/GoogleGuard.tsx
+  s_e626e8a4f2cebb::t_91da61b0629a34 1-87
+src/components/layout/TokenGuard.test.tsx
+  s_e626e8a4f2cebb::t_187b346eb96bbc 1-60
+src/components/layout/TokenGuard.tsx
+  s_e626e8a4f2cebb::t_aefe4394f4136b 1-171
+src/features/calendar/api.ts
+  s_e626e8a4f2cebb::t_98524a7b09810c 2,276-278
+src/features/gmail/api.ts
+  s_e626e8a4f2cebb::t_016d91c7876f54 2,254-256
+src/lib/api.ts
+  s_e626e8a4f2cebb::t_182e73b984f9e4 5,39-40,84-103,205,211,222,233,245,250
+src/lib/google-errors.ts
+  s_e626e8a4f2cebb::t_9b52fff17374b4 1-7
+src/routes/dashboard.test.tsx
+  s_e626e8a4f2cebb::t_12ce4fbe1d9d1c 8,275-276,279-281,384
+src/routes/dashboard.tsx
+  s_e626e8a4f2cebb::t_78bc03ffaa4d41 219-220
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "daead3e33cc89cc3d07efad2cacf9bc61e11e758",
+  "prompts": {},
+  "sessions": {
+    "s_e626e8a4f2cebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59a679d4-39d3-45f4-ae11-5239e683b0bb",
+        "model": "unknown"
+      },
+      "human_author": "ggican <ikhsan.mahendri@gmail.com>"
+    }
+  }
+}
