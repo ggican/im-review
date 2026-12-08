@@ -1,0 +1,45 @@
+src/features/pr/PRRow.tsx
+  s_e626e8a4f2cebb::t_db939a1cfce97d 2-8,27,41-55,174,200-228,261-269
+src/features/pr/PrDetailHeader.test.tsx
+  s_e626e8a4f2cebb::t_7fa3a54df05f75 77-121
+src/features/pr/PrDetailHeader.tsx
+  s_e626e8a4f2cebb::t_384488db6aaba2 7,14,191-199,204-210,212-216
+src/features/pr/PrDetailTab.test.tsx
+  s_e626e8a4f2cebb::t_b987cf7e8a5a96 137-143
+src/features/pr/PrDetailTab.tsx
+  s_e626e8a4f2cebb::t_5e660aa57f6984 405-412
+src/features/pr/open-slack.ts
+  s_e626e8a4f2cebb::t_f26f7d5a31a2b3 1-12
+src/features/repos/RepoRow.tsx
+  s_e626e8a4f2cebb::t_61c6afbb77e1ce 12,57,75,82
+src/features/repos/RepoTags.tsx
+  s_e626e8a4f2cebb::t_85747d600d3fa6 1-117
+src/features/repos/ReposPage.test.tsx
+  s_e626e8a4f2cebb::t_c4f62fdd8a8609 17
+src/features/repos/ReposPage.tsx
+  s_e626e8a4f2cebb::t_0dee6aa53fba99 19-20,53-54,71-81,173-192,210-211
+src/features/today/TodayView.tsx
+  s_e626e8a4f2cebb::t_12c7f8255a7f61 6,29,312-321,449-462,467
+src/lib/repo-tags.test.ts
+  s_e626e8a4f2cebb::t_dabb1735201771 1-36
+src/lib/settings.ts
+  s_e626e8a4f2cebb::t_ba2d3abb553bb2 46-48,103-120,123-150,399-452
+src/lib/use-settings.ts
+  s_e626e8a4f2cebb::t_a970cfb8b0b3a8 20,39-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c8f5abb96fc30221d3170bb006286a82e1b95de2",
+  "prompts": {},
+  "sessions": {
+    "s_e626e8a4f2cebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59a679d4-39d3-45f4-ae11-5239e683b0bb",
+        "model": "unknown"
+      },
+      "human_author": "ggican <ikhsan.mahendri@gmail.com>"
+    }
+  }
+}
