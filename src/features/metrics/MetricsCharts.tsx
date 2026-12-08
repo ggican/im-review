@@ -178,7 +178,7 @@ function ActivityChart({ points }: { points: DailyActivityPoint[] }) {
         <span className="inline-flex items-center gap-3">
           <span>Bars: created</span>
           <span className="text-success">Line: merged</span>
-          <span className="text-primary">Line: reviewed</span>
+          <span className="text-link">Line: reviewed</span>
         </span>
         <span className="font-keycap">{points[points.length - 1]?.date}</span>
       </div>

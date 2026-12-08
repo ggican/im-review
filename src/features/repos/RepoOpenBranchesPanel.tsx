@@ -93,7 +93,7 @@ export function RepoOpenBranchesPanel({ repo, onBack }: Props) {
                   />
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5">
-                      <span className="text-primary font-mono text-xs font-medium">
+                      <span className="text-link font-mono text-xs font-medium">
                         {pr.headBranch ?? "(unknown branch)"}
                       </span>
                       <span className="text-on-surface-variant font-mono text-xs">

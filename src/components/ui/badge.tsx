@@ -4,7 +4,7 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 const badgeVariants = cva(
-  "inline-flex items-center gap-0.5 rounded-full px-1.5 py-px text-[0.625rem] font-semibold tracking-wide whitespace-nowrap",
+  "inline-flex items-center gap-1 rounded-full font-semibold whitespace-nowrap",
   {
     variants: {
       variant: {
@@ -25,8 +25,13 @@ const badgeVariants = cva(
           "border border-stream-calendar-border bg-stream-calendar text-stream-calendar-fg",
         ai: "border border-stream-ai-border bg-stream-ai text-stream-ai-fg",
       },
+      size: {
+        sm: "h-[18px] px-1.5 text-[9px]",
+        md: "h-[22px] px-2 text-[11px]",
+        lg: "h-[26px] px-3 text-xs",
+      },
     },
-    defaultVariants: { variant: "default" },
+    defaultVariants: { variant: "default", size: "md" },
   },
 );
 
@@ -36,10 +41,10 @@ export interface BadgeProps
     VariantProps<typeof badgeVariants> {}
 
 export const Badge = React.forwardRef<HTMLSpanElement, BadgeProps>(
-  ({ className, variant, ...props }, ref) => (
+  ({ className, variant, size, ...props }, ref) => (
     <span
       ref={ref}
-      className={cn(badgeVariants({ variant }), className)}
+      className={cn(badgeVariants({ variant, size }), className)}
       {...props}
     />
   ),

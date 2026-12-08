@@ -183,7 +183,7 @@ function ConnectionCard({
       type="button"
       onClick={onOpen}
       className={cn(
-        "hover:bg-surface-container-low/60 rounded-xl border p-3 text-left transition-colors",
+        "hover:bg-surface-container-low/60 rounded-[10px] border p-3 text-left transition-colors",
         accentClass,
       )}
     >
@@ -717,7 +717,7 @@ export function SettingsPage() {
                           "ml-1.5",
                           hasKey
                             ? selected
-                              ? "text-primary-container"
+                              ? "text-on-primary"
                               : "text-success"
                             : selected
                               ? "text-on-primary/60"

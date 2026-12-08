@@ -341,7 +341,7 @@ export function ChangedFilesPanel({
   }
 
   return (
-    <section className="border-border bg-surface-container-lowest shadow-card overflow-hidden rounded-xl border">
+    <section className="bg-surface-container-lowest shadow-card overflow-hidden rounded-[10px]">
       <div className="border-border flex flex-wrap items-center justify-between gap-2 border-b px-4 py-3">
         <div>
           <h2 className="font-headline text-title-md text-on-surface font-semibold">

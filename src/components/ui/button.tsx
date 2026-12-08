@@ -5,12 +5,11 @@ import * as React from "react";
 import { cn } from "@/lib/cn";
 
 const buttonVariants = cva(
-  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-md text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-container/70 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex cursor-pointer items-center justify-center gap-2 rounded-full font-bold transition-colors active:brightness-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:pointer-events-none disabled:opacity-40",
   {
     variants: {
       variant: {
-        default:
-          "bg-primary text-on-primary hover:bg-on-primary-container dark:hover:opacity-90",
+        default: "bg-primary text-on-primary hover:brightness-95",
         accent:
           "bg-primary-container text-on-primary-container hover:brightness-95",
         secondary:
@@ -21,11 +20,11 @@ const buttonVariants = cva(
         destructive: "bg-error text-on-error hover:brightness-95",
       },
       size: {
-        default: "h-9 px-4 py-2",
-        sm: "h-8 px-3 text-xs",
-        lg: "h-10 px-6",
-        icon: "h-9 w-9",
-        "icon-sm": "h-8 w-8",
+        default: "h-11 px-5 text-sm",
+        sm: "h-9 px-4 text-xs",
+        lg: "h-[3.25rem] px-6 text-sm",
+        icon: "h-11 w-11",
+        "icon-sm": "h-9 w-9",
       },
     },
     defaultVariants: { variant: "default", size: "default" },

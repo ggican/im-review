@@ -8,17 +8,16 @@ const cardVariants = cva("text-on-surface", {
     variant: {
       default: "surface-card",
       panel: "surface-panel",
-      ghost: "rounded-xl bg-transparent",
+      ghost: "rounded-[10px] bg-transparent",
       streamGithub:
-        "rounded-xl border border-stream-github-border bg-stream-github text-stream-github-fg shadow-card",
+        "rounded-[10px] bg-stream-github text-stream-github-fg shadow-card",
       streamJira:
-        "rounded-xl border border-stream-jira-border bg-stream-jira text-stream-jira-fg shadow-card",
+        "rounded-[10px] bg-stream-jira text-stream-jira-fg shadow-card",
       streamGmail:
-        "rounded-xl border border-stream-gmail-border bg-stream-gmail text-stream-gmail-fg shadow-card",
+        "rounded-[10px] bg-stream-gmail text-stream-gmail-fg shadow-card",
       streamCalendar:
-        "rounded-xl border border-stream-calendar-border bg-stream-calendar text-stream-calendar-fg shadow-card",
-      streamAi:
-        "rounded-xl border border-stream-ai-border bg-stream-ai text-stream-ai-fg shadow-card",
+        "rounded-[10px] bg-stream-calendar text-stream-calendar-fg shadow-card",
+      streamAi: "rounded-[10px] bg-stream-ai text-stream-ai-fg shadow-card",
     },
     padding: {
       none: "p-0",

@@ -25,7 +25,7 @@ export function MetricCard({
       type="button"
       onClick={onSelect}
       className={cn(
-        "rounded-xl border p-4 text-left transition-colors",
+        "rounded-[10px] border p-4 text-left transition-colors",
         active
           ? "border-primary-container bg-stream-github/60 shadow-sm"
           : "border-border bg-surface-container-lowest hover:bg-surface-container-low/80",

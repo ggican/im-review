@@ -775,7 +775,7 @@ export function AiReviewPage() {
       {yourReviewEvent || localSavedReview || githubMyReview ? (
         <div
           data-testid="your-review-banner"
-          className="border-stream-ai-border bg-stream-ai text-body-md text-stream-ai-fg rounded-xl border px-4 py-3"
+          className="border-stream-ai-border bg-stream-ai text-body-md text-stream-ai-fg rounded-[10px] border px-4 py-3"
         >
           <p className="font-semibold">
             Already reviewed

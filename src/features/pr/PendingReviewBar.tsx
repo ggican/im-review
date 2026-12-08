@@ -39,7 +39,7 @@ export function PendingReviewBar({
     (!needsBodyOrComments || Boolean(body.trim()) || pending.length > 0);
 
   return (
-    <div className="border-warning/40 bg-warning-container/95 shadow-float sticky bottom-0 z-20 space-y-3 rounded-xl border p-4 backdrop-blur-sm dark:border-amber-800 dark:bg-amber-950/90">
+    <div className="border-warning/40 bg-warning-container/95 shadow-float sticky bottom-0 z-20 space-y-3 rounded-[10px] border p-4 backdrop-blur-sm dark:border-amber-800 dark:bg-amber-950/90">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <h3 className="text-title-md text-on-warning-container font-semibold dark:text-amber-100">

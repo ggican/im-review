@@ -1,7 +1,5 @@
 @import "tailwindcss";
-@import "@fontsource/inter/400.css";
-@import "@fontsource/inter/500.css";
-@import "@fontsource/inter/600.css";
+@import "@fontsource-variable/plus-jakarta-sans/wght.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -14,63 +12,64 @@
   :root {
     color-scheme: light;
 
-    --background: #f9f9f8;
-    --surface: #f9f9f8;
-    --surface-dim: #d9dad9;
-    --surface-bright: #f9f9f8;
+    --background: #f7faf7;
+    --surface: #f7faf7;
+    --surface-dim: #d9deda;
+    --surface-bright: #f7faf7;
     --surface-container-lowest: #ffffff;
-    --surface-container-low: #f3f4f3;
-    --surface-container: #edeeed;
-    --surface-container-high: #e7e8e7;
-    --surface-container-highest: #e1e3e2;
-    --surface-variant: #e1e3e2;
+    --surface-container-low: #f2f5f3;
+    --surface-container: #ebefec;
+    --surface-container-high: #e4e9e6;
+    --surface-container-highest: #dde3df;
+    --surface-variant: #e4e9e6;
 
-    --on-background: #191c1c;
-    --on-surface: #191c1c;
-    --on-surface-variant: #3b4a47;
-    --inverse-surface: #2e3131;
-    --inverse-on-surface: #f0f1f0;
+    --on-background: #181c1b;
+    --on-surface: #181c1b;
+    --on-surface-variant: #3e4945;
+    --inverse-surface: #2d3130;
+    --inverse-on-surface: #eff2ef;
 
     --chrome: #111318;
     --chrome-foreground: #ffffff;
     --chrome-muted: #889096;
     --chrome-recessed: #1e222b;
 
-    --primary: #3d8b82;
-    --on-primary: #ffffff;
-    --primary-container: #b6f3ec;
-    --on-primary-container: #2f6b64;
-    --inverse-primary: #9ad9d2;
-    --surface-tint: #3d8b82;
-    --accent: #b6f3ec;
+    --primary: #59d796;
+    --on-primary: #0e3220;
+    --primary-container: #d4f7e1;
+    --on-primary-container: #0e3220;
+    --inverse-primary: #59d796;
+    --surface-tint: #59d796;
+    --accent: #d4f7e1;
+    --link: #10b05d;
 
-    --secondary: #5d5e64;
+    --secondary: #55655c;
     --on-secondary: #ffffff;
-    --secondary-container: #dfdfe6;
-    --on-secondary-container: #616269;
-    --tertiary: #4a8f82;
+    --secondary-container: #ebefec;
+    --on-secondary-container: #181c1b;
+    --tertiary: #147347;
     --on-tertiary: #ffffff;
-    --tertiary-container: #d4f5ec;
-    --on-tertiary-container: #2a6b5c;
+    --tertiary-container: #e7faf0;
+    --on-tertiary-container: #147347;
 
-    --outline: #6a7a77;
-    --outline-variant: #b9cac6;
-    --border: #e5e9e8;
+    --outline: #6e7a75;
+    --outline-variant: #bec9c4;
+    --border: #d8dce7;
 
-    --error: #ba1a1a;
+    --error: #d93735;
     --on-error: #ffffff;
-    --error-container: #ffdad6;
-    --on-error-container: #93000a;
-    --success: #0e6e3e;
-    --success-container: #e9f9f0;
-    --on-success-container: #0e6e3e;
-    --warning: #8a4c07;
-    --warning-container: #fef6e9;
-    --on-warning-container: #8a4c07;
+    --error-container: #fbe6e3;
+    --on-error-container: #c0362c;
+    --success: #147347;
+    --success-container: #e7faf0;
+    --on-success-container: #147347;
+    --warning: #9a3412;
+    --warning-container: #fff1e6;
+    --on-warning-container: #9a3412;
 
-    --stream-github: #e5faf7;
-    --stream-github-border: #b6f3ec;
-    --stream-github-fg: #2f6b64;
+    --stream-github: #eaf2ee;
+    --stream-github-border: #d0e0d7;
+    --stream-github-fg: #0e3220;
     --stream-jira: #fef6e9;
     --stream-jira-border: #fde2b8;
     --stream-jira-fg: #8a4c07;
@@ -80,9 +79,9 @@
     --stream-calendar: #f3effc;
     --stream-calendar-border: #ddcff7;
     --stream-calendar-fg: #4b2b85;
-    --stream-ai: #e9f9f0;
-    --stream-ai-border: #b5eed0;
-    --stream-ai-fg: #0e6e3e;
+    --stream-ai: #e7faf0;
+    --stream-ai-border: #bdebd0;
+    --stream-ai-fg: #147347;
 
     --shadow-card:
       0 1px 3px rgba(17, 19, 24, 0.04), 0 8px 20px -4px rgba(17, 19, 24, 0.03);
@@ -90,10 +89,10 @@
       0 12px 28px -6px rgba(16, 20, 24, 0.08),
       0 3px 8px -2px rgba(16, 20, 24, 0.04);
 
-    --selection-bg: #d8f5f1;
-    --selection-fg: #1a3d3a;
-    --scrollbar-thumb: #c5cfcd;
-    --scrollbar-thumb-hover: #6a7a77;
+    --selection-bg: #d4f7e1;
+    --selection-fg: #0e3220;
+    --scrollbar-thumb: #c9d1cc;
+    --scrollbar-thumb-hover: #6e7a75;
 
     --radius-xs: 0.25rem;
     --radius-sm: 0.5rem;
@@ -115,48 +114,49 @@
   html.dark {
     color-scheme: dark;
 
-    --background: #0b0e14;
-    --surface: #111318;
-    --surface-dim: #07090d;
-    --surface-bright: #161b24;
-    --surface-container-lowest: #07090d;
-    --surface-container-low: #0e1117;
-    --surface-container: #161b24;
-    --surface-container-high: #1c222d;
-    --surface-container-highest: #222733;
-    --surface-variant: #161b24;
+    --background: #0a1812;
+    --surface: #0f2119;
+    --surface-dim: #07110c;
+    --surface-bright: #14291f;
+    --surface-container-lowest: #07110c;
+    --surface-container-low: #0d1d16;
+    --surface-container: #12261c;
+    --surface-container-high: #183024;
+    --surface-container-highest: #1e3a2c;
+    --surface-variant: #12261c;
 
-    --on-background: #e5e7eb;
-    --on-surface: #e5e7eb;
-    --on-surface-variant: #9aa3ad;
-    --inverse-surface: #e5e7eb;
-    --inverse-on-surface: #111318;
+    --on-background: #e8f0ea;
+    --on-surface: #e8f0ea;
+    --on-surface-variant: #a5b8ac;
+    --inverse-surface: #e8f0ea;
+    --inverse-on-surface: #0f2119;
 
     --chrome: #07090d;
     --chrome-foreground: #ffffff;
     --chrome-muted: #889096;
     --chrome-recessed: #1e222b;
 
-    --primary: #7ec9c0;
-    --on-primary: #0a1f1d;
-    --primary-container: #1f4541;
-    --on-primary-container: #b6f3ec;
-    --inverse-primary: #3d8b82;
-    --surface-tint: #7ec9c0;
-    --accent: #1f4541;
+    --primary: #59d796;
+    --on-primary: #05291c;
+    --primary-container: #0b4931;
+    --on-primary-container: #d4f7e1;
+    --inverse-primary: #0e3220;
+    --surface-tint: #59d796;
+    --accent: #0b4931;
+    --link: #59d796;
 
-    --secondary: #c6c6cd;
-    --on-secondary: #1a1b21;
-    --secondary-container: #45474c;
-    --on-secondary-container: #e2e2e9;
-    --tertiary: #7ec4b4;
-    --on-tertiary: #0a1f1d;
-    --tertiary-container: #1a3530;
+    --secondary: #b8c7bd;
+    --on-secondary: #14201a;
+    --secondary-container: #2c3f34;
+    --on-secondary-container: #dde8e0;
+    --tertiary: #7dd3a8;
+    --on-tertiary: #0a2523;
+    --tertiary-container: #0e3d24;
     --on-tertiary-container: #b5eed0;
 
-    --outline: #6a7a77;
-    --outline-variant: #222733;
-    --border: #222733;
+    --outline: #66776d;
+    --outline-variant: #1f3a2b;
+    --border: #1f3a2b;
 
     --error: #ffb4ab;
     --on-error: #690005;
@@ -165,13 +165,13 @@
     --success: #7dd3a8;
     --success-container: #0e3d24;
     --on-success-container: #b5eed0;
-    --warning: #f5c97a;
-    --warning-container: #4a2c05;
-    --on-warning-container: #fde2b8;
+    --warning: #fdba8c;
+    --warning-container: #4a2410;
+    --on-warning-container: #ffe1cc;
 
-    --stream-github: #0d2a28;
-    --stream-github-border: #1a4f4a;
-    --stream-github-fg: #9ad9d2;
+    --stream-github: #12261c;
+    --stream-github-border: #1f3a2b;
+    --stream-github-fg: #cfe0d7;
     --stream-jira: #2a1f0a;
     --stream-jira-border: #5c4010;
     --stream-jira-fg: #fde2b8;
@@ -190,22 +190,20 @@
     --shadow-float:
       0 12px 28px -6px rgba(0, 0, 0, 0.45), 0 3px 8px -2px rgba(0, 0, 0, 0.35);
 
-    --selection-bg: #1f4541;
-    --selection-fg: #b6f3ec;
-    --scrollbar-thumb: #3d4654;
-    --scrollbar-thumb-hover: #6a7a77;
+    --selection-bg: #0b4931;
+    --selection-fg: #d4f7e1;
+    --scrollbar-thumb: #34483c;
+    --scrollbar-thumb-hover: #66776d;
   }
 }
 
 @theme {
   --font-sans:
-    "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, -apple-system,
+    "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  --font-headline:
-    "Space Grotesk", "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono:
-    "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
-    monospace;
+  --font-headline: var(--font-sans);
+  /* Font foundation has one family; mono utilities and <code> use it too. */
+  --font-mono: var(--font-sans);
 
   --color-background: var(--background);
   --color-surface: var(--surface);
@@ -236,6 +234,7 @@
   --color-inverse-primary: var(--inverse-primary);
   --color-surface-tint: var(--surface-tint);
   --color-accent: var(--accent);
+  --color-link: var(--link);
 
   --color-secondary: var(--secondary);
   --color-on-secondary: var(--on-secondary);
@@ -284,13 +283,13 @@
   --radius-xl: 1.25rem;
   --radius-2xl: 1.5rem;
 
-  --spacing-xs: 0.25rem;
-  --spacing-sm: 0.5rem;
-  --spacing-md: 0.875rem;
-  --spacing-lg: 1.25rem;
-  --spacing-xl: 1.75rem;
-  --spacing-gutter: 1rem;
-  --spacing-margin: 1.25rem;
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 0.875rem;
+  --space-lg: 1.25rem;
+  --space-xl: 1.75rem;
+  --space-gutter: 1rem;
+  --space-margin: 1.25rem;
 
   --shadow-card:
     0 1px 3px rgba(17, 19, 24, 0.04), 0 8px 20px -4px rgba(17, 19, 24, 0.03);
@@ -298,47 +297,43 @@
     0 12px 28px -6px rgba(16, 20, 24, 0.08),
     0 3px 8px -2px rgba(16, 20, 24, 0.04);
 
-  --text-headline-xl: 2.25rem;
-  --text-headline-xl--line-height: 2.75rem;
-  --text-headline-xl--letter-spacing: -0.03em;
+  /* Font foundation: Display 32/38 · H1 22/28 · H2 18/24 · H3 16/22 · body 14/20 · caption 12/16 */
+  --text-headline-xl: 2rem;
+  --text-headline-xl--line-height: 2.375rem;
   --text-headline-xl--font-weight: 700;
 
-  --text-headline-lg: 1.75rem;
-  --text-headline-lg--line-height: 2.25rem;
-  --text-headline-lg--letter-spacing: -0.02em;
-  --text-headline-lg--font-weight: 600;
+  --text-headline-lg: 1.375rem;
+  --text-headline-lg--line-height: 1.75rem;
+  --text-headline-lg--font-weight: 700;
 
-  --text-headline-md: 1.375rem;
-  --text-headline-md--line-height: 1.75rem;
-  --text-headline-md--letter-spacing: -0.015em;
-  --text-headline-md--font-weight: 600;
+  --text-headline-md: 1.125rem;
+  --text-headline-md--line-height: 1.5rem;
+  --text-headline-md--font-weight: 700;
 
-  --text-headline-sm: 1.125rem;
-  --text-headline-sm--line-height: 1.5rem;
-  --text-headline-sm--letter-spacing: -0.01em;
-  --text-headline-sm--font-weight: 600;
+  --text-headline-sm: 1rem;
+  --text-headline-sm--line-height: 1.375rem;
+  --text-headline-sm--font-weight: 700;
 
   --text-title-md: 1rem;
   --text-title-md--line-height: 1.375rem;
-  --text-title-md--letter-spacing: -0.01em;
-  --text-title-md--font-weight: 600;
+  --text-title-md--font-weight: 700;
 
-  --text-body-lg: 0.9375rem;
-  --text-body-lg--line-height: 1.375rem;
+  --text-body-lg: 0.875rem;
+  --text-body-lg--line-height: 1.25rem;
 
-  --text-body-md: 0.8125rem;
-  --text-body-md--line-height: 1.1875rem;
+  --text-body-md: 0.875rem;
+  --text-body-md--line-height: 1.25rem;
 
   --text-body-sm: 0.75rem;
-  --text-body-sm--line-height: 1.0625rem;
+  --text-body-sm--line-height: 1rem;
 
-  --text-label-md: 0.8125rem;
-  --text-label-md--line-height: 1rem;
-  --text-label-md--font-weight: 600;
+  --text-label-md: 0.875rem;
+  --text-label-md--line-height: 1.25rem;
+  --text-label-md--font-weight: 700;
 
-  --text-label-sm: 0.6875rem;
-  --text-label-sm--line-height: 0.875rem;
-  --text-label-sm--font-weight: 600;
+  --text-label-sm: 0.75rem;
+  --text-label-sm--line-height: 1rem;
+  --text-label-sm--font-weight: 700;
 
   --text-code-md: 0.8125rem;
   --text-code-md--line-height: 1.125rem;
@@ -423,16 +418,13 @@
 
   .surface-card {
     background-color: var(--surface-container-lowest);
-    border: 1px solid var(--border);
-    border-radius: var(--radius-xl);
+    border-radius: 10px;
     box-shadow: var(--shadow-card);
   }
 
   .surface-panel {
     background-color: var(--surface-container-low);
-    border: 1px solid
-      color-mix(in srgb, var(--outline-variant) 40%, transparent);
-    border-radius: var(--radius-lg);
+    border-radius: 10px;
   }
 
   .surface-chrome {
@@ -510,8 +502,8 @@
 }
 
 .im-toast-title {
-  font-size: 0.8125rem !important;
-  font-weight: 600 !important;
+  font-size: 0.875rem !important;
+  font-weight: 700 !important;
 }
 
 .im-toast-description {

@@ -2,55 +2,56 @@
 name: IM Review
 description: Technical Workspace desktop Operate UI for PR, Jira, Gmail, Calendar, and AI review.
 colors:
-  background: "#f9f9f8"
-  surface: "#f9f9f8"
-  surface-dim: "#d9dad9"
-  surface-bright: "#f9f9f8"
+  background: "#f7faf7"
+  surface: "#f7faf7"
+  surface-dim: "#d9deda"
+  surface-bright: "#f7faf7"
   surface-container-lowest: "#ffffff"
-  surface-container-low: "#f3f4f3"
-  surface-container: "#edeeed"
-  surface-container-high: "#e7e8e7"
-  surface-container-highest: "#e1e3e2"
-  surface-variant: "#e1e3e2"
-  on-background: "#191c1c"
-  on-surface: "#191c1c"
-  on-surface-variant: "#3b4a47"
-  inverse-surface: "#2e3131"
-  inverse-on-surface: "#f0f1f0"
+  surface-container-low: "#f2f5f3"
+  surface-container: "#ebefec"
+  surface-container-high: "#e4e9e6"
+  surface-container-highest: "#dde3df"
+  surface-variant: "#e4e9e6"
+  on-background: "#181c1b"
+  on-surface: "#181c1b"
+  on-surface-variant: "#3e4945"
+  inverse-surface: "#2d3130"
+  inverse-on-surface: "#eff2ef"
   chrome: "#111318"
   chrome-foreground: "#ffffff"
   chrome-muted: "#889096"
   chrome-recessed: "#1e222b"
-  primary: "#3d8b82"
-  on-primary: "#ffffff"
-  primary-container: "#b6f3ec"
-  on-primary-container: "#2f6b64"
-  inverse-primary: "#9ad9d2"
-  accent: "#b6f3ec"
-  secondary: "#5d5e64"
+  primary: "#59d796"
+  on-primary: "#0e3220"
+  primary-container: "#d4f7e1"
+  on-primary-container: "#0e3220"
+  inverse-primary: "#59d796"
+  accent: "#d4f7e1"
+  link: "#10b05d"
+  secondary: "#55655c"
   on-secondary: "#ffffff"
-  secondary-container: "#dfdfe6"
-  on-secondary-container: "#616269"
-  tertiary: "#4a8f82"
+  secondary-container: "#ebefec"
+  on-secondary-container: "#181c1b"
+  tertiary: "#147347"
   on-tertiary: "#ffffff"
-  tertiary-container: "#d4f5ec"
-  on-tertiary-container: "#2a6b5c"
-  outline: "#6a7a77"
-  outline-variant: "#b9cac6"
-  border: "#e5e9e8"
-  error: "#ba1a1a"
+  tertiary-container: "#e7faf0"
+  on-tertiary-container: "#147347"
+  outline: "#6e7a75"
+  outline-variant: "#bec9c4"
+  border: "#d8dce7"
+  error: "#d93735"
   on-error: "#ffffff"
-  error-container: "#ffdad6"
-  on-error-container: "#93000a"
-  success: "#0e6e3e"
-  success-container: "#e9f9f0"
-  on-success-container: "#0e6e3e"
-  warning: "#8a4c07"
-  warning-container: "#fef6e9"
-  on-warning-container: "#8a4c07"
-  stream-github: "#e5faf7"
-  stream-github-border: "#b6f3ec"
-  stream-github-fg: "#2f6b64"
+  error-container: "#fbe6e3"
+  on-error-container: "#c0362c"
+  success: "#147347"
+  success-container: "#e7faf0"
+  on-success-container: "#147347"
+  warning: "#9a3412"
+  warning-container: "#fff1e6"
+  on-warning-container: "#9a3412"
+  stream-github: "#eaf2ee"
+  stream-github-border: "#d0e0d7"
+  stream-github-fg: "#0e3220"
   stream-jira: "#fef6e9"
   stream-jira-border: "#fde2b8"
   stream-jira-fg: "#8a4c07"
@@ -60,79 +61,79 @@ colors:
   stream-calendar: "#f3effc"
   stream-calendar-border: "#ddcff7"
   stream-calendar-fg: "#4b2b85"
-  stream-ai: "#e9f9f0"
-  stream-ai-border: "#b5eed0"
-  stream-ai-fg: "#0e6e3e"
-  background-dark: "#0b0e14"
-  surface-dark: "#111318"
-  on-surface-dark: "#e5e7eb"
-  on-surface-variant-dark: "#9aa3ad"
-  border-dark: "#222733"
-  primary-dark: "#7ec9c0"
-  on-primary-dark: "#0a1f1d"
+  stream-ai: "#e7faf0"
+  stream-ai-border: "#bdebd0"
+  stream-ai-fg: "#147347"
+  background-dark: "#0a1812"
+  surface-dark: "#0f2119"
+  on-surface-dark: "#e8f0ea"
+  on-surface-variant-dark: "#a5b8ac"
+  border-dark: "#1f3a2b"
+  primary-dark: "#59d796"
+  on-primary-dark: "#05291c"
 typography:
   headline-xl:
-    fontFamily: "Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "2.25rem"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "2rem"
     fontWeight: 700
-    lineHeight: 1.22
+    lineHeight: 1.1875
   headline-lg:
-    fontFamily: "Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 600
-    lineHeight: 1.29
-  headline-md:
-    fontFamily: "Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.375rem"
-    fontWeight: 600
-    lineHeight: 1.27
-  headline-sm:
-    fontFamily: "Space Grotesk, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontWeight: 700
+    lineHeight: 1.2727
+  headline-md:
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1.125rem"
-    fontWeight: 600
-    lineHeight: 1.33
-  title-md:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontWeight: 700
+    lineHeight: 1.3333
+  headline-sm:
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "1rem"
-    fontWeight: 600
+    fontWeight: 700
+    lineHeight: 1.375
+  title-md:
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "1rem"
+    fontWeight: 700
     lineHeight: 1.375
   body-lg:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.9375rem"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.47
+    lineHeight: 1.4286
   body-md:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
     fontWeight: 400
-    lineHeight: 1.46
+    lineHeight: 1.4286
   body-sm:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.75rem"
     fontWeight: 400
-    lineHeight: 1.42
+    lineHeight: 1.3333
   label-md:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 600
-    lineHeight: 1.23
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.875rem"
+    fontWeight: 700
+    lineHeight: 1.4286
   label-sm:
-    fontFamily: "Plus Jakarta Sans, Inter, ui-sans-serif, system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 600
-    lineHeight: 1.27
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
+    fontSize: "0.75rem"
+    fontWeight: 700
+    lineHeight: 1.3333
   code-md:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Monaco, Consolas, monospace"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.8125rem"
     fontWeight: 500
     lineHeight: 1.38
   code-sm:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Monaco, Consolas, monospace"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.6875rem"
     fontWeight: 500
     lineHeight: 1.36
   key-shortcut:
-    fontFamily: "JetBrains Mono, ui-monospace, Menlo, Monaco, Consolas, monospace"
+    fontFamily: "Plus Jakarta Sans Variable, ui-sans-serif, system-ui, sans-serif"
     fontSize: "0.625rem"
     fontWeight: 600
     lineHeight: 1.2
@@ -157,28 +158,28 @@ components:
   button-primary:
     backgroundColor: "{colors.primary}"
     textColor: "{colors.on-primary}"
-    rounded: "{rounded.md}"
-    padding: "8px 16px"
-    height: "36px"
+    rounded: "{rounded.full}"
+    padding: "0 20px"
+    height: "44px"
   button-primary-hover:
     backgroundColor: "{colors.on-primary-container}"
     textColor: "{colors.on-primary}"
   button-accent:
     backgroundColor: "{colors.primary-container}"
     textColor: "{colors.on-primary-container}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
   button-outline:
     backgroundColor: "transparent"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
   button-ghost:
     backgroundColor: "transparent"
     textColor: "{colors.on-surface}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
   button-destructive:
     backgroundColor: "{colors.error}"
     textColor: "{colors.on-error}"
-    rounded: "{rounded.md}"
+    rounded: "{rounded.full}"
   input:
     backgroundColor: "{colors.surface-container-lowest}"
     textColor: "{colors.on-surface}"
@@ -192,7 +193,8 @@ components:
     padding: "0"
   badge:
     rounded: "{rounded.full}"
-    fontSize: "0.625rem"
+    fontSize: "0.6875rem"
+    height: "22px"
 ---
 
 # Design System: IM Review
@@ -205,40 +207,42 @@ Aligned to the Google Stitch export (`docs/design/stitch-export/technical_worksp
 
 **Key Characteristics:**
 - Soft off-white canvas with layered surface containers
-- Pastel mint (`#B6F3EC`) as primary-container / accent; muted teal (`#3D8B82`) for primary actions (light)
-- Space Grotesk headlines, Plus Jakarta Sans body, JetBrains Mono metadata (Inter as shipped fallback until font packages land)
+- Mint (`#59D796`) for primary actions with dark-green text; chrome stays black
+- Plus Jakarta Sans (local variable font, weight 400–800) for all UI text, one family only (no monospace); fallback is system UI sans-serif
 - Lucide icons (not Material Symbols)
-- Soft card elevation + hairline borders; pill status badges
+- Soft card elevation, no card borders; pill status badges
 
 ## Colors
 
 ### Brand & chrome
-- **Primary** `#3D8B82` / dark `#7EC9C0`: primary actions
-- **Primary container / Accent** `#B6F3EC` / dark `#1F4541`: focus rings, brand highlights, soft washes
-- **Chrome** `#111318`: top navigation shell
-- **Canvas** `#F9F9F8`: work surface background
+- **Primary** `#59D796` (mint) / dark `#59D796`: primary fills and active elements; text on it is `on-primary` `#0E3220` (dark `#05291C`), never white
+- **Primary container / Accent** `#D4F7E1` / dark `#0B4931`: soft backgrounds, chips, selected cards
+- **Link** `#10B05D` / dark `#59D796`: link text (`text-link`); darker than primary so it reads on light surfaces
+- **Chrome** `#111318` / dark `#07090D`: black top navigation shell
+- **Canvas** `#F7FAF7`: work surface background
+- **Border** `#D8DCE7`; cards have no border
 
 ### Semantic streams (pastel cards)
-- GitHub: bg `#E5FAF7` / border `#B6F3EC` / fg `#2F6B64`
+- GitHub: bg `#EAF2EE` / border `#D0E0D7` / fg `#0E3220`
 - Jira: bg `#FEF6E9` / border `#FDE2B8` / fg `#8A4C07`
 - Gmail: bg `#EDF4FE` / border `#C6DCFC` / fg `#194B8C`
 - Calendar: bg `#F3EFFC` / border `#DDCFF7` / fg `#4B2B85`
-- AI / success mint: bg `#E9F9F0` / border `#B5EED0` / fg `#0E6E3E`
+- AI / success: bg `#E7FAF0` / border `#BDEBD0` / fg `#147347`
 
 ### Status
-- Error `#BA1A1A`, Warning `#8A4C07`, Success `#0E6E3E`
+Same family as transaction status: Error `#D93735` (soft `#FBE6E3` / `#C0362C`), Warning/pending `#9A3412` on `#FFF1E6`, Success `#147347` on `#E7FAF0`. Always pair color with a text label.
 
 ### Named Rules
-**The Pastel Accent Rule.** Large brand washes and focus rings use soft `primary-container` mint — never neon cyan. Graphite/neutral-only chrome stays on the dark top shell, not the whole app.
+**The Mint Rule.** Mint is a fill, not a text color on light surfaces; link text uses `link`. Text on mint is always `on-primary` (dark green), never white.
 
 ## Typography
 
-**Display:** Space Grotesk (fallback Inter)  
-**Body / UI:** Plus Jakarta Sans (fallback Inter)  
-**Mono:** JetBrains Mono (fallback system mono)
+**UI text:** Plus Jakarta Sans, loaded locally (`@fontsource-variable/plus-jakarta-sans`), fallback system UI sans-serif  
+**Mono utilities** (`font-mono`, `font-keycap`, `<code>`) also resolve to Plus Jakarta Sans
 
 ### Hierarchy
-- Headline XL→SM for section titles
+- Scale: Display 32/38 · H1 22/28 · H2 18/24 · H3 16/22 (all 700) · body 14/20 (400, bold 700) · caption 12/16 (400, bold 700) · tiny 10/14 (600)
+- Headline XL→SM map to Display→H3; Body LG and MD are both 14/20 (Body MD is the default body)
 - Title MD / Body LG–SM for content
 - Label MD/SM for chips and filters
 - Code MD/SM + key-shortcut (`0.625rem`) for `⌘K`, branches, issue keys
@@ -249,11 +253,11 @@ Aligned to the Google Stitch export (`docs/design/stitch-export/technical_worksp
 
 ## Elevation & Depth
 
-Cards use subtle dual-layer shadow + 1px `border`. Floating modules use stronger float shadow. Prefer surface-container steps over heavy gradients.
+Cards use a subtle dual-layer shadow, no border. Floating modules use stronger float shadow. Prefer surface-container steps over heavy gradients.
 
 ## Shapes
 
-- Controls: `md` (0.75rem)
+- Buttons and badges: `full` (pill); other controls: `md` (0.75rem)
 - Panels: `lg`–`xl`
 - Status badges / pills: `full` (9999px)
 - Window shell (mock only): `window` (1.75rem) — not used in Tauri chrome
@@ -261,19 +265,19 @@ Cards use subtle dual-layer shadow + 1px `border`. Floating modules use stronger
 ## Components (foundation)
 
 ### Buttons
-Primary (teal), accent (cyan container), outline, ghost, secondary, destructive; sizes sm/default/lg/icon.
+Pill, bold, 8px icon gap. Sizes: sm 36px (12/700), default 44px (14/700), lg 52px, icon 44×44, icon-sm 36×36. Variants: primary (teal), accent, outline, ghost, secondary, destructive. States: hover/pressed darker, 2px focus outline with 2px offset, disabled 40% opacity.
 
 ### Icon buttons
 Square `icon` / `icon-sm` using the same variants.
 
 ### Badges
-Neutral, primary, accent, success, warning, error, outline, plus stream variants (github/jira/gmail/calendar/ai).
+Pill, weight 600, no icon-only use. Sizes: sm 18px (9px text), md 22px (11px, default), lg 26px (12px). Variants: neutral, primary, accent, success, warning, error, outline, plus stream variants (github/jira/gmail/calendar/ai). Prefer md or lg for important info.
 
 ### Tabs
 Pill track on `surface-container-low`; active trigger on `surface-container-lowest` with soft shadow.
 
 ### Cards
-`surface-card` utility / `Card` primitive: lowest container, border, xl radius, card shadow.
+`surface-card` utility / `Card` primitive: lowest container, 10px radius, card shadow, no border.
 
 ### Inputs
 Bordered fields on lowest surface; focus ring uses `primary-container`.
