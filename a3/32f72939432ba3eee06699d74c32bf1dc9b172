@@ -1,0 +1,25 @@
+src/components/layout/GoogleGuard.test.tsx
+  s_e626e8a4f2cebb::t_eb53d845d6ad73 1-3,54-118
+src/components/layout/TokenGuard.test.tsx
+  s_e626e8a4f2cebb::t_c11c4d8149a9e7 2-3,61-144
+src/features/pr/open-slack.test.ts
+  s_e626e8a4f2cebb::t_330d8113eb74c5 1-33
+src/features/repos/RepoTags.test.tsx
+  s_e626e8a4f2cebb::t_df1a6535b0ffda 1-52
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "a332f72939432ba3eee06699d74c32bf1dc9b172",
+  "prompts": {},
+  "sessions": {
+    "s_e626e8a4f2cebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59a679d4-39d3-45f4-ae11-5239e683b0bb",
+        "model": "unknown"
+      },
+      "human_author": "ggican <ikhsan.mahendri@gmail.com>"
+    }
+  }
+}
