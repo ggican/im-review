@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import { toast } from "sonner";
 
 import { PageHeader, PageShell } from "@/components/layout/PageShell";
 import { Badge } from "@/components/ui/badge";
@@ -217,11 +216,8 @@ export function DashboardPage() {
     api
       .validateToken()
       .then(setUser)
-      .catch((err) => {
-        toast.error(String(err));
-        navigate("/onboarding", { replace: true });
-      });
-  }, [navigate]);
+      .catch(() => setUser(null)); // TokenGuard handles expired/invalid tokens
+  }, []);
 
   useEffect(() => {
     if (!ready || lists.mine.length === 0) {

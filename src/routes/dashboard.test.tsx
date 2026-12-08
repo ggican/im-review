@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 import type { GmailMessageSummary } from "@/features/gmail/types";
 import type { JiraIssue } from "@/features/jira/types";
-import { getSettings, saveSettings } from "@/lib/settings";
+import { DEFAULT_FAVORITES, getSettings, saveSettings } from "@/lib/settings";
 import { makePr } from "@/test/fixtures";
 
 function makeJira(key: string, summary: string): JiraIssue {
@@ -272,12 +272,13 @@ describe("DashboardPage", () => {
     });
     expect(screen.getByText("Ghost reviewed")).toBeInTheDocument();
 
+    // Bad token is handled by TokenGuard, not by redirecting (that looped).
+    mockNavigate.mockClear();
     mockValidateToken.mockRejectedValueOnce(new Error("bad token"));
     renderDashboard();
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith("/onboarding", {
-        replace: true,
-      });
+    await waitFor(() => expect(mockValidateToken).toHaveBeenCalled());
+    expect(mockNavigate).not.toHaveBeenCalledWith("/onboarding", {
+      replace: true,
     });
   });
 
@@ -380,7 +381,7 @@ describe("DashboardPage", () => {
     renderDashboard("/?hub=prs");
     await waitFor(() => {
       expect(screen.getByRole("link", { name: /Repos/ })).toHaveTextContent(
-        "9",
+        String(DEFAULT_FAVORITES.length),
       );
     });
   });

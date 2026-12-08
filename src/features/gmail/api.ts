@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { isGoogleExpired } from "@/lib/google-errors";
 
 import type {
   GmailLabel,
@@ -250,6 +251,9 @@ export async function archiveGmailMessage(id: string): Promise<void> {
 export function gmailErrorMessage(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err);
   const lower = text.toLowerCase();
+  if (isGoogleExpired(err)) {
+    return "Google session expired. Reconnect Google to continue.";
+  }
   if (lower.includes("403") && lower.includes("gmail")) {
     return "Gmail API is disabled or access was denied. Enable Gmail API in Google Cloud Console, then reconnect in Settings.";
   }

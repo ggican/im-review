@@ -2,6 +2,7 @@ import { invoke } from "@tauri-apps/api/core";
 
 import type { AiProviderId } from "@/features/ai-review/providers";
 import { AI_PROVIDERS } from "@/features/ai-review/providers";
+import { isGoogleExpired } from "@/lib/google-errors";
 import {
   GOOGLE_OAUTH_CLIENT_ID,
   GOOGLE_OAUTH_CLIENT_SECRET,
@@ -35,6 +36,8 @@ export type GithubUser = {
   login: string;
   name: string | null;
   avatar_url: string;
+  /** e.g. "2026-12-31 00:00:00 UTC"; null for tokens without expiry. */
+  expires_at?: string | null;
 };
 
 export type JiraUser = {
@@ -76,6 +79,26 @@ export async function hydrateRuntimeSecrets(): Promise<void> {
     googleEmail: google?.email ?? null,
     googleName: google?.name ?? null,
   });
+}
+
+const googleExpiredListeners = new Set<() => void>();
+
+export function onGoogleExpired(listener: () => void): () => void {
+  googleExpiredListeners.add(listener);
+  return () => googleExpiredListeners.delete(listener);
+}
+
+/** invoke() for Gmail/Calendar: tells GoogleGuard when the session has expired. */
+async function gInvoke<T>(
+  cmd: string,
+  args?: Record<string, unknown>,
+): Promise<T> {
+  try {
+    return await (args ? invoke<T>(cmd, args) : invoke<T>(cmd));
+  } catch (err) {
+    if (isGoogleExpired(err)) for (const l of googleExpiredListeners) l();
+    throw err;
+  }
 }
 
 export const api = {
@@ -179,13 +202,13 @@ export const api = {
     clearGoogleCreds();
     await hydrateRuntimeSecrets();
   },
-  googleCalendarEvents: <T = unknown>() => invoke<T>("google_calendar_events"),
+  googleCalendarEvents: <T = unknown>() => gInvoke<T>("google_calendar_events"),
   googleApiRequest: <T = unknown>(
     method: string,
     urlOrPath: string,
     body?: unknown,
   ) =>
-    invoke<T>("google_api_request_command", {
+    gInvoke<T>("google_api_request_command", {
       method,
       urlOrPath,
       body: body ?? null,
@@ -196,7 +219,7 @@ export const api = {
     pageToken?: string | null;
     maxResults?: number;
   }) =>
-    invoke<unknown>("gmail_list_messages", {
+    gInvoke<unknown>("gmail_list_messages", {
       query: args.query ?? null,
       labelIds: args.labelIds ?? null,
       pageToken: args.pageToken ?? null,
@@ -207,7 +230,7 @@ export const api = {
     format?: string | null,
     metadataHeaders?: string[] | null,
   ) =>
-    invoke<unknown>("gmail_get_message", {
+    gInvoke<unknown>("gmail_get_message", {
       id,
       format: format ?? null,
       metadataHeaders: metadataHeaders ?? null,
@@ -219,12 +242,12 @@ export const api = {
       removeLabelIds?: string[];
     },
   ) =>
-    invoke<unknown>("gmail_modify_message", {
+    gInvoke<unknown>("gmail_modify_message", {
       id,
       addLabelIds: args.addLabelIds ?? null,
       removeLabelIds: args.removeLabelIds ?? null,
     }),
-  gmailListLabels: () => invoke<unknown>("gmail_list_labels"),
+  gmailListLabels: () => gInvoke<unknown>("gmail_list_labels"),
 
   aiReviewPr: (args: {
     provider: AiProviderId;

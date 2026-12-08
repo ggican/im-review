@@ -1,4 +1,5 @@
 import { api } from "@/lib/api";
+import { isGoogleExpired } from "@/lib/google-errors";
 
 import type {
   CalendarAttendee,
@@ -272,6 +273,9 @@ export async function fetchCalendarEvent(
 
 export function calendarErrorMessage(err: unknown): string {
   const text = err instanceof Error ? err.message : String(err);
+  if (isGoogleExpired(err)) {
+    return "Google session expired. Reconnect Google to continue.";
+  }
   if (/accessNotConfigured|Calendar API has not been used/i.test(text)) {
     return "Google Calendar API is not enabled for this OAuth project. Enable it in Google Cloud Console.";
   }

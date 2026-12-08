@@ -139,6 +139,8 @@ pub struct GithubUser {
     login: String,
     name: Option<String>,
     avatar_url: String,
+    /// From `github-authentication-token-expiration`; None for tokens without expiry.
+    expires_at: Option<String>,
 }
 
 #[derive(Clone, Serialize)]
@@ -369,6 +371,12 @@ pub async fn validate_token(token: Option<String>) -> Result<GithubUser> {
         });
     }
 
+    let expires_at = resp
+        .headers()
+        .get("github-authentication-token-expiration")
+        .and_then(|v| v.to_str().ok())
+        .map(String::from);
+
     #[derive(serde::Deserialize)]
     struct Raw {
         login: String,
@@ -380,6 +388,7 @@ pub async fn validate_token(token: Option<String>) -> Result<GithubUser> {
         login: raw.login,
         name: raw.name,
         avatar_url: raw.avatar_url,
+        expires_at,
     })
 }
 
