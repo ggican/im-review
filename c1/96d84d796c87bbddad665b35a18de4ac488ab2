@@ -1,0 +1,19 @@
+src/components/ui/badge.tsx
+  s_e626e8a4f2cebb::t_e4a3cefc2cdf45 7
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.11",
+  "base_commit_sha": "c196d84d796c87bbddad665b35a18de4ac488ab2",
+  "prompts": {},
+  "sessions": {
+    "s_e626e8a4f2cebb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "59a679d4-39d3-45f4-ae11-5239e683b0bb",
+        "model": "unknown"
+      },
+      "human_author": "ggican <ikhsan.mahendri@gmail.com>"
+    }
+  }
+}
